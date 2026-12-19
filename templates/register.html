@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block body %}
+<div class="center"><form class="card auth" method="post">
+<h1>Create account</h1><p class="sub">Smart Focus Analyzer</p>
+<label for="username">Username</label><input id="username" type="text" name="username" value="{{ username or '' }}" required minlength="3" maxlength="30">
+<label for="email">Email</label><input id="email" type="email" name="email" value="{{ email or '' }}" required>
+<label for="password">Password</label><input id="password" type="password" name="password" required minlength="8" placeholder="At least 8 characters">
+<div class="notice"><b>What we collect:</b> only in this tab, during a study session – tab switches, page focus, and the <i>number</i> of key presses and mouse moves. We never record what you type, your messages, passwords or screenshots. You can delete your data at any time from History.</div>
+<div class="check"><input id="consent" type="checkbox" name="consent" value="yes"><label for="consent" style="margin:0">I have read the notice and agree to my study activity being recorded.</label></div>
+<button class="btn blue full" type="submit">Register</button>
+<div class="foot">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></div>
+</form></div>
+{% endblock %}

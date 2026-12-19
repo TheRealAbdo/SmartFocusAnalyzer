@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}History{% endblock %}
+{% block body %}
+<div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><h1 style="font-size:24px">Session history</h1>
+<form method="post" action="{{ url_for('dashboard.delete_my_data') }}" onsubmit="return confirm('Delete ALL your sessions, activity logs and reports? This cannot be undone.');">
+<button class="btn red">Delete my data</button></form></div>
+<div class="card">
+{% if sessions %}
+<table><tr><th>Date</th><th>Start</th><th>Duration</th><th>Focus Score</th><th>Distractions</th><th></th></tr>
+{% for s in sessions %}<tr><td>{{ s.date }}</td><td>{{ s.time }}</td><td>{{ s.total_minutes or 0 }} min</td>
+<td class="{{ 'ok' if (s.focus_score or 0) >= 60 else 'warn' }}">{{ (s.focus_score|round|int ~ '%') if s.focus_score is not none else '–' }}</td>
+<td>{{ s.distraction_count or 0 }}</td><td><a href="{{ url_for('sessions.get_report', session_id=s.session_id) }}">View report</a></td></tr>{% endfor %}
+</table>
+{% else %}<div class="empty">No sessions yet. Start your first session from the Home page.</div>{% endif %}
+</div></div>
+{% endblock %}

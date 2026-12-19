@@ -1,0 +1,19 @@
+# Virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Real data: the database and the security log stay on this laptop
+instance/
+*.db
+*.log
+
+# Trained model file (rebuilt with python -m ai.train)
+ai/model.joblib
+
+# Editor and system files
+.vscode/
+Thumbs.db
+.DS_Store
+.env

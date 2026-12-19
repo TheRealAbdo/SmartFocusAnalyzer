@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block title %}Active Session{% endblock %}
+{% block body %}
+<div class="wrap" style="max-width:1300px;padding:20px 30px"><div class="session-grid">
+ <div class="card" style="padding:16px">
+  <div class="pdf-bar">
+   <label class="btn grey small" for="pdf-file" style="margin:0">Open study file (PDF)</label>
+   <input id="pdf-file" type="file" accept="application/pdf" hidden>
+   <span id="pdf-name" class="muted">No file opened</span><span style="flex:1"></span>
+   <button id="pdf-prev" class="btn grey small" disabled>&lt;</button>
+   <span id="pdf-page" class="muted">–</span>
+   <button id="pdf-next" class="btn grey small" disabled>&gt;</button>
+  </div>
+  <div id="pdf-area" class="pdf-area">
+   <div id="pdf-empty" class="empty">Open a PDF to study from it inside this page.</div>
+   <canvas id="pdf-canvas"></canvas>
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:8px">The file is opened on this computer only and is never uploaded.</p>
+ </div>
+ <div class="card" style="text-align:center">
+  <p class="muted">Study session in progress</p><div id="timer" style="font-size:34px;font-weight:700;margin:6px 0 18px">00:00:00</div>
+  <p class="muted">Current Focus</p><div id="focus" class="big ok">–</div>
+  <p class="muted" style="margin-top:14px">Distractions (left this tab)</p><div id="distractions" class="big warn">0</div>
+  <p class="muted" style="margin-top:18px;text-align:left">Focus so far</p><div class="live"><div id="bar" style="width:0%"></div></div>
+  <p class="muted" style="margin-top:12px;text-align:left;font-size:13px">Only activity inside this tab is observed. Key values are never recorded. The first result appears after one full minute.</p>
+  <div id="status" class="status" aria-live="polite"></div>
+  <button id="end" class="btn red" style="margin-top:14px;padding:14px 40px;font-size:17px">End Session</button>
+ </div>
+</div></div>
+<script src="{{ url_for('static', filename='vendor/pdfjs/pdf.min.js') }}"></script>
+<script src="{{ url_for('static', filename='tracker.js') }}"></script>
+<script src="{{ url_for('static', filename='pdfviewer.js') }}"></script>
+<script>
+  startSession({
+    sessionId: {{ study.session_id }},
+    startTime: "{{ study.start_time }}",
+    intervalMs: {{ interval * 1000 }},
+    activityUrl: "{{ url_for('sessions.receive_activity_data', session_id=study.session_id) }}",
+    endUrl: "{{ url_for('sessions.end_session', session_id=study.session_id) }}"
+  });
+  startPdfReader("{{ url_for('static', filename='vendor/pdfjs/pdf.worker.min.js') }}");
+</script>
+{% endblock %}

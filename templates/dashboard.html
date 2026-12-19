@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block body %}
+<div class="wrap"><h1 style="font-size:26px;margin-bottom:22px">Welcome, {{ session.username }}!</h1>
+<div class="grid">
+ <div class="card" style="text-align:center"><p class="muted">Ready to study?</p>
+  {% if active %}
+   <a class="btn green" style="margin:18px 0;padding:16px 46px;font-size:18px" href="{{ url_for('sessions.active_session', session_id=active.session_id) }}">Continue Session</a>
+  {% else %}
+   <form method="post" action="{{ url_for('sessions.create_session') }}">   <button class="btn green" style="margin:18px 0;padding:16px 46px;font-size:18px">Start Session</button></form>
+  {% endif %}
+  <p class="muted">Last Focus Score</p>
+  {% if last and last.focus_score is not none %}
+   <div class="big {{ 'ok' if last.focus_score >= 60 else 'warn' }}">{{ last.focus_score|round|int }}%</div><p class="muted">{{ last.total_minutes }} min session</p>
+  {% else %}<div class="big muted">–</div><p class="muted">No sessions yet</p>{% endif %}
+ </div>
+ <div class="card"><h2>Last 7 days (average Focus Score %)</h2>
+  <svg width="480" height="250" viewBox="0 0 480 250" role="img" aria-label="Weekly Focus Score chart">
+   <line x1="30" y1="220" x2="470" y2="220" stroke="#4a4e55"/>
+   {% for d in week %}{% set x = 40 + loop.index0 * 64 %}
+    {% if d.score is not none %}<rect x="{{ x }}" y="{{ 220 - d.score * 2 }}" width="36" height="{{ d.score * 2 }}" rx="4" fill="#4c8ed1"/>
+    <text x="{{ x + 18 }}" y="{{ 214 - d.score * 2 }}" fill="#cfd3d8" font-size="12" text-anchor="middle">{{ d.score }}</text>{% endif %}
+    <text x="{{ x + 18 }}" y="240" fill="#9aa0a6" font-size="12" text-anchor="middle">{{ d.label }}</text>
+   {% endfor %}
+  </svg></div>
+</div></div>
+{% endblock %}

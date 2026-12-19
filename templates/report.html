@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Report{% endblock %}
+{% block body %}
+<div class="wrap"><h1 style="font-size:24px;margin-bottom:20px">Session report</h1>
+{% if report.total_minutes == 0 %}
+ <div class="card"><p>{{ report.summary }}</p></div>
+{% else %}
+{% set score = study.focus_score or 0 %}
+<div class="grid"><div class="card"><table>
+<tr><th>Focus Score</th><td class="{{ 'ok' if score >= 60 else 'warn' }}" style="font-size:22px;font-weight:700">{{ score|round|int }}%</td></tr>
+<tr><th>Date</th><td>{{ study.start_time[8:10] }}/{{ study.start_time[5:7] }}/{{ study.start_time[0:4] }}, {{ study.start_time[11:16] }}</td></tr>
+<tr><th>Duration analysed</th><td>{{ report.total_minutes }} min</td></tr>
+<tr><th>Focused time</th><td>{{ report.focused_minutes }} min</td></tr>
+<tr><th>Distracted time</th><td>{{ distracted }} min</td></tr>
+<tr><th>Distractions (left the tab)</th><td>{{ report.distraction_count }} {{ 'time' if report.distraction_count == 1 else 'times' }}</td></tr></table>
+<p class="muted" style="margin-top:12px;font-size:12px">Classified by: {{ 'trained Decision Tree' if method == 'model' else 'rule-based detector (model not trained yet)' }}</p></div>
+<div class="card" style="text-align:center"><h2>Focus split</h2>
+<svg width="220" height="220" viewBox="0 0 42 42" role="img" aria-label="Focused versus distracted minutes">
+<circle cx="21" cy="21" r="15.915" fill="none" stroke="#d9534f" stroke-width="6"/>
+<circle cx="21" cy="21" r="15.915" fill="none" stroke="#5cc26b" stroke-width="6" stroke-dasharray="{{ score }} {{ 100 - score }}" stroke-dashoffset="25"/>
+<text x="21" y="23" fill="#fff" font-size="6" text-anchor="middle">{{ score|round|int }}%</text></svg>
+<p class="muted"><span class="ok">■</span> Focused &nbsp; <span style="color:#d9534f">■</span> Distracted</p></div></div>
+<div class="card" style="margin-top:18px"><p>{{ report.summary }}</p></div>
+<div class="rec"><b>Recommendation:</b> {{ report.recommendations }}</div>
+{% endif %}
+<div style="margin-top:20px"><a class="btn grey" href="{{ url_for('dashboard.show_dashboard') }}">Back to dashboard</a></div></div>
+{% endblock %}
